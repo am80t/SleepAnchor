@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SleepAnchor — Sleep &amp; Wind-Down Consistency Tracker</title>
+  <meta name="description" content="Private, browser-only sleep consistency and evening wind-down habit tracker." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SleepAnchor" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #f4f6fa; color: #0f172a; }
+    @media (max-width: 640px) { input, select { font-size: 16px !important; } }
+    @media print { .no-print { display: none !important; } body { background: #fff !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-[#0f172a] text-white border-b border-slate-800 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAEAAQADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7+ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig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" alt="SleepAnchor Logo" class="w-11 h-11 rounded-xl object-cover bg-white p-0.5 shrink-0" />
+        <div>
+          <div class="flex items-center gap-2"><h1 class="font-extrabold text-lg sm:text-xl">SleepAnchor</h1><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30">Wellness</span></div>
+          <p class="text-xs text-slate-300">Sleep Hygiene &amp; Evening Wind-Down Tracker</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="loadDemo()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs cursor-pointer"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Demo</button>
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-semibold text-xs cursor-pointer"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-amber-50 border-b border-amber-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-start gap-2.5">
+      <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+      <p class="text-xs text-amber-950"><strong>Habit Tracker Only — Not Medical Advice:</strong> SleepAnchor helps track sleep patterns and evening routines. Consult a physician for persistent insomnia or sleep disorders. Data stays locally in your browser.</p>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-3 no-print">
+      <h2 class="font-bold text-base text-slate-900">Log Last Night’s Sleep</h2>
+      <form onsubmit="addLog(event)" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Date</label><input id="s-date" type="date" required class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" /></div>
+          <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Hours Slept</label><input id="s-hrs" type="number" step="0.5" min="0" max="16" required value="7.5" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Morning Restedness</label>
+            <select id="s-qual" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"><option>5 — Refreshed</option><option>4 — Good</option><option selected>3 — Fair</option><option>2 — Tired</option><option>1 — Exhausted</option></select>
+          </div>
+          <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Screen-Free 30m?</label>
+            <select id="s-screen" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"><option value="Yes">Yes</option><option value="No">No</option></select>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-xs sm:text-sm cursor-pointer">Save Sleep Log</button>
+      </form>
+    </section>
+
+    <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-base text-slate-900">Sleep Log &amp; Averages</h2>
+        <span id="avg-badge" class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold">Avg: —</span>
+      </div>
+      <div id="sleep-list" class="space-y-2"></div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-200/80 border-t border-slate-300/80 py-4 px-4 sm:px-6 text-xs text-slate-600">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between gap-2">
+      <p><strong class="text-slate-800">Privacy &amp; Disclaimer:</strong> Not medical advice. All logs stay locally in your browser.</p>
+      <span class="text-[11px] text-slate-500 font-medium">SleepAnchor</span>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'sleepanchor_v1';
+    let logs = [];
+    try { const r = localStorage.getItem(STORAGE_KEY); if (r) logs = JSON.parse(r) || []; } catch (e) {}
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(logs)); } catch (e) {} }
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function addLog(e) {
+      e.preventDefault();
+      logs.unshift({ id: 'sa_' + Date.now(), date: document.getElementById('s-date').value, hrs: Number(document.getElementById('s-hrs').value), qual: document.getElementById('s-qual').value, screen: document.getElementById('s-screen').value });
+      saveState(); renderLogs();
+    }
+    function delLog(id) { logs = logs.filter(x => x.id !== id); saveState(); renderLogs(); }
+    function renderLogs() {
+      const avg = logs.length ? (logs.reduce((a, b) => a + b.hrs, 0) / logs.length).toFixed(1) : '—';
+      document.getElementById('avg-badge').textContent = `Avg: ${avg} hrs`;
+      const el = document.getElementById('sleep-list');
+      if (!logs.length) { el.innerHTML = '<div class="text-center py-8 text-xs text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-200">No sleep logs yet. Log last night or click Demo.</div>'; return; }
+      el.innerHTML = logs.map(x => `
+        <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2 text-xs">
+          <div><strong>${esc(x.date)}</strong> • <span class="font-semibold text-teal-800">${x.hrs} hrs</span> • ${esc(x.qual)} • Screen-free: ${esc(x.screen)}</div>
+          <button type="button" onclick="delLog('${x.id}')" class="no-print text-slate-400 hover:text-rose-600 cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+    function loadDemo() {
+      logs = [
+        { id: 'd1', date: '2026-12-08', hrs: 7.5, qual: '4 — Good', screen: 'Yes' },
+        { id: 'd2', date: '2026-12-07', hrs: 6.0, qual: '2 — Tired', screen: 'No' },
+        { id: 'd3', date: '2026-12-06', hrs: 8.0, qual: '5 — Refreshed', screen: 'Yes' }
+      ];
+      saveState(); renderLogs();
+    }
+    document.getElementById('s-date').value = new Date().toISOString().slice(0, 10);
+    renderLogs();
+  </script>
+</body>
+</html>
